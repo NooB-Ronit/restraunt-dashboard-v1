@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant Dashboard</title>
+<link rel="stylesheet" href="hotel.css">
+</head>
+
+<body>
+<div id="loginOverlay" class="login-overlay">
+
+<div class="login-box">
+
+<h2>Pizzaholic Admin</h2>
+
+<input type="password" id="accessKeyInput" placeholder="Enter Access Key">
+
+<button id="loginBtn">Login</button>
+
+<p id="loginError"></p>
+
+</div>
+
+</div>
+<header class="dashboard-header">
+
+<div class="header-left">
+    <h1 class="brand-name">Pizzaholic</h1>
+    <span class="dashboard-text">Restaurant Dashboard</span>
+</div>
+
+<div class="header-right">
+<button id="analyticsBtn">Analytics</button>
+<button id="problemsBtn">Problems</button>
+<button id="ordersHistoryBtn">Orders</button>
+
+<div class="profile" id="profileBox">
+
+<span id="profileName"></span>
+
+<div class="profile-menu" id="profileMenu">
+<button id="logoutBtn">Logout</button>
+</div>
+
+</div>
+
+</div>
+</header>
+<input 
+  type="text" 
+  id="globalSearch"
+  placeholder="Search everything..."
+  class="search-input"
+  style="width:200px;"
+>
+<div class="dashboard">
+
+<!--analytics-->
+<section class="card" id="analyticsSection" style="display:none;">
+<h2>📊 Analytics</h2>
+
+<!-- TODAY -->
+<div class="analytics-block">
+<h3>Today Analytics</h3>
+<p id="todayDate"></p>
+<p>Total Orders: <span id="todayOrders"></span></p>
+<p>Delivered: <span id="todayDelivered"></span></p>
+<p>Cancelled: <span id="todayCancelled"></span></p>
+<p>Revenue: ₹<span id="todayRevenue"></span></p>
+
+<canvas id="todayChart"></canvas>
+</div>
+
+<hr>
+
+<!-- MONTHLY -->
+<div class="analytics-block">
+<h3>Monthly Analytics</h3>
+<p id="monthLabel"></p>
+<p>Total Orders: <span id="monthOrders"></span></p>
+<p>Delivered: <span id="monthDelivered"></span></p>
+<p>Cancelled: <span id="monthCancelled"></span></p>
+<p>Revenue: ₹<span id="monthRevenue"></span></p>
+
+<h4>Top 5 Items</h4>
+<div id="topItems"></div>
+
+<canvas id="monthChart"></canvas>
+<canvas id="itemsChart"></canvas>
+</div>
+
+</section>
+<!--problems -->
+<section class="card" id="problemsSection" style="display:none;">
+
+<h2>Problems / Complaints</h2>
+
+<div id="problemsList"></div>
+
+</section>
+<!--cancelled and delivered orders-->
+<section class="card" id="ordersHistorySection" style="display:none;">
+
+<h2>Order History</h2>
+
+<input 
+type="text" 
+id="orderSearch"
+class="search-input"
+placeholder="Search by Order ID"
+/>
+
+<div id="ordersHistoryList"></div>
+
+</section>
+
+<!--receive orders-->
+<section class="card" id="liveO">
+<h2>Live Orders</h2>
+
+<div id="ordersList"></div>
+
+</section>
+
+<!-- Add Menu Item -->
+<section class="card" id="addMenu">
+<h2>Add Menu Item</h2>
+
+<input type="text" id="foodName" placeholder="Food Name">
+<input type="text" id="foodDesc" placeholder="Description">
+<input type="number" id="foodPrice" placeholder="Price">
+<input type="text" id="foodImg" placeholder="Image URL">
+
+<select id="foodCategory">
+<option value="pizza">Pizza</option>
+<option value="burger">Burger</option>
+<option value="pasta">Pasta</option>
+<option value="shakes">Shakes</option>
+<option value="sides">Sides</option>
+<option value="dessert">Dessert</option>
+<option value="offers">Offers</option>
+</select>
+
+<button id="addFoodBtn">Add Item</button>
+
+</section>
+
+<!-- Menu Items List -->
+<section class="card" id="menuSection">
+<h2>Menu Items</h2>
+<input 
+type="text" 
+id="menuSearch" 
+placeholder="Search menu items..."
+class="search-input"
+/>
+<div id="menuList"></div>
+</section>
+
+<!-- Offers -->
+<section class="card" id="addOffer">
+<h2>Add Offer</h2>
+
+<input type="text" id="offerTitle" placeholder="Offer Title">
+<input type="text" id="offerDesc" placeholder="Offer Description">
+<input type="text" id="offerBtnText" placeholder="Button Text">
+
+<button id="addOfferBtn">Add Offer</button>
+
+</section>
+<section class="card" id="offersSection">
+<h2>All Offers</h2>
+<input 
+type="text" 
+id="offerSearch" 
+class="search-input" 
+placeholder="Search offers..."
+>
+<div id="offersList" class="offers-list">
+
+<!-- Offers will load here -->
+
+</div>
+
+</section>
+
+<!--offer banner edit-->
+<section class="card" id="editOfferBanner">
+
+<h2>Edit Offer Banner</h2>
+
+<input type="text" id="bannerHeading" placeholder="Banner Heading">
+
+<input type="text" id="bannerDescription" placeholder="Banner Description">
+
+<input type="text" id="bannerButton" placeholder="Button Text">
+
+<input type="text" id="bannerImage" placeholder="Image URL">
+
+<button id="updateBannerBtn">Update Banner</button>
+
+</section>
+
+<section class="card" id="addDiscountCode">
+<h2>Add Discount Code</h2>
+
+<input type="text" id="discountCode" placeholder="Discount Code">
+
+<select id="discountType">
+<option value="%">Percentage (%)</option>
+<option value="amount">Flat Amount</option>
+</select>
+
+<input type="number" id="discountValue" placeholder="Discount Value">
+
+<input type="number" id="discountMinCart" placeholder="Minimum Cart Value">
+
+<input type="text" id="discountItemOnly" placeholder="Item Only (optional)">
+
+<label>
+<input type="checkbox" id="discountOnePerUser" >
+One per user
+</label>
+
+<label>
+<input type="checkbox" id="discountActive" checked>
+Active
+</label>
+<br><br>
+<button id="addDiscountBtn" style="margin-bottom: 10px;">Add Discount</button>
+
+</section>
+
+<!--discount list-->
+<section class="card" id="discountCodes">
+
+<h2>Discount Codes</h2>
+
+<div id="discountList"></div>
+
+</section>
+
+<!--add reward item-->
+<section class="card" id="addRewardItem">
+<h2>Add Reward Item</h2>
+
+<input type="text" id="rewardName" placeholder="Reward Name">
+<input type="number" id="rewardCoins" placeholder="Coins Required">
+<input type="text" id="rewardImage" placeholder="Image URL">
+
+<button type="button" id="addRewardBtn">Add Reward</button>
+
+</section>
+
+<!--reward list-->
+<section class="card" id="reward">
+<h2>🎁 All Rewards</h2>
+<input 
+type="text" 
+id="rewardSearch" 
+class="search-input" 
+placeholder="Search rewards..."
+>
+<div id="rewardsList"></div>
+
+</section>
+</div>
+
+<!--order receive popup-->
+<div id="orderPopup" class="order-popup">
+
+<div class="popup-box">
+
+<h3>🔔 New Order Received</h3>
+
+<div id="popupOrderDetails"></div>
+
+<div class="popup-buttons">
+<button id="popupAccept">Accept</button>
+<button id="popupReject">Reject</button>
+</div>
+
+</div>
+
+</div>
+
+<!--Problem popup-->
+<div id="problemPopup" class="order-popup">
+
+<div class="popup-box">
+
+<h3>⚠️ Problem Received</h3>
+
+<div id="problemDetails"></div>
+
+<div class="popup-buttons">
+<button id="reviewProblemBtn">Review</button>
+</div>
+
+</div>
+
+</div>
+<audio id="orderSound">
+<source src="order-alert.wav" type="audio/wav">
+</audio>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="hotel.js"></script>
+
+</body>
+</html>
